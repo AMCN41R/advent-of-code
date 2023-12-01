@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "tsc && jest"
+    "test": "tsc && jest",
+    "day1": "tsc && cd ./day01 && node index.js"
   },
   "keywords": [],
   "author": "",
