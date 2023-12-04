@@ -46,6 +46,20 @@ export const getDuplicates = (items: string[]): string[] => {
   return filteredElements;
 }
 
+export const getDuplicateNumbers = (items: number[]): number[] => {
+  const uniqueElements = new Set(items);
+  const copySet = [...items];
+  const filteredElements = items.filter(item => {
+    if (uniqueElements.has(item)) {
+      uniqueElements.delete(item);
+    } else {
+      return item;
+    }
+  });
+
+  return filteredElements;
+}
+
 export const has = <T>(arr: T[], item: T): boolean => arr.indexOf(item) !== -1;
 
 export const add = (a: number, b: number) => a + b;
