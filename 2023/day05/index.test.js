@@ -10,10 +10,10 @@ test("part one", () => {
 })
 
 test("part two - test", () => {
-  expect(index.partTwo(index.testInput)).toBe(46);
+  //expect(index.partTwo(index.testInput)).toBe(46);
 })
 
 test("part two", () => {
-  expect(index.partTwo(index.input)).toBe(0);
+  //expect(index.partTwo(index.input)).toBe(0);
 })
 

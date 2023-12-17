@@ -52,6 +52,7 @@ type SeedInfo = {
 };
 
 type ActionGroup = {
+  ordinal: number;
   ranges: number[][];
   getId: (seed: SeedInfo) => number;
   update: (seed: SeedInfo, dest: number) => void;
@@ -59,28 +60,28 @@ type ActionGroup = {
 
 const getRangeMap = (items: string[]): { [key: string]: ActionGroup } => {
 
-  const initGroup = (key: string): ActionGroup => {
+  const initGroup = (key: string, ordinal: number): ActionGroup => {
     switch (true) {
       case key.startsWith('seed-to-soil'):
-        return { ranges: [], getId: seed => seed.id, update: (s, d) => s.soil = d };
+        return { ordinal, ranges: [], getId: seed => seed.id, update: (s, d) => s.soil = d };
 
       case key.startsWith('soil-to-fertilizer'):
-        return { ranges: [], getId: seed => seed.soil, update: (s, d) => s.fertilizer = d };;
+        return { ordinal, ranges: [], getId: seed => seed.soil, update: (s, d) => s.fertilizer = d };;
 
       case key.startsWith('fertilizer-to-water'):
-        return { ranges: [], getId: seed => seed.fertilizer, update: (s, d) => s.water = d };;
+        return { ordinal, ranges: [], getId: seed => seed.fertilizer, update: (s, d) => s.water = d };;
 
       case key.startsWith('water-to-light'):
-        return { ranges: [], getId: seed => seed.water, update: (s, d) => s.light = d };;
+        return { ordinal, ranges: [], getId: seed => seed.water, update: (s, d) => s.light = d };;
 
       case key.startsWith('light-to-temperature'):
-        return { ranges: [], getId: seed => seed.light, update: (s, d) => s.temperature = d };;
+        return { ordinal, ranges: [], getId: seed => seed.light, update: (s, d) => s.temperature = d };;
 
       case key.startsWith('temperature-to-humidity'):
-        return { ranges: [], getId: seed => seed.temperature, update: (s, d) => s.humidity = d };;
+        return { ordinal, ranges: [], getId: seed => seed.temperature, update: (s, d) => s.humidity = d };;
 
       case key.startsWith('humidity-to-location'):
-        return { ranges: [], getId: seed => seed.humidity, update: (s, d) => s.location = d };;
+        return { ordinal, ranges: [], getId: seed => seed.humidity, update: (s, d) => s.location = d };;
 
       default:
         throw new Error("Error init unmapped action group");
@@ -89,13 +90,13 @@ const getRangeMap = (items: string[]): { [key: string]: ActionGroup } => {
 
   let currentGroup: string = '';
   const rangeMap: { [key: string]: ActionGroup } = {};
-  items.forEach(item => {
+  items.forEach((item, i) => {
     if (item.startsWith('seeds')) {
       // do nothing
     }
     else if (item.endsWith(':')) {
       currentGroup = item;
-      rangeMap[item] = initGroup(item);
+      rangeMap[item] = initGroup(item, i);
     }
     else if (item === '') {
       // do nothing
@@ -191,6 +192,42 @@ const parse2 = (items: string[]): number => {
   return location;
 }
 
+const parse2b = (items: string[]): number => {
+  const rangeMap = getRangeMap(items);
+  const rangeList = Object.keys(rangeMap).map(x => rangeMap[x]).sort((a, b) => b.ordinal - a.ordinal);
+
+  const seedList = items[0].split(': ')[1].trim().split(' ').map(Number);
+
+  let location = -1;
+  let test = 0;
+
+  while (location === -1) {
+
+    let prevGroupId = test;
+    rangeList.forEach(group => {
+      group.ranges.forEach(range => {
+        if(test >= range[0] && test <= range[0] + range[2]){
+          prevGroupId = (test - range[0]) + range[1];
+        }
+      });
+    });
+
+    let isSeed = false;
+    for (let i = 0; i < seedList.length; i += 2) {
+      const start = seedList[i];
+      const length = seedList[i + 1];
+
+      if (prevGroupId >= start && prevGroupId <= start+length) {
+        location = test;
+      }
+    }
+
+    test++;
+  }
+
+  return location;
+}
+
 
 logPartOne();
 
@@ -209,7 +246,7 @@ log();
 logPartTwo();
 
 export const partTwo = (items: string[]): number => {
-  return parse2(items);
+  return parse2b(items);
 }
 
 log('P2 Result (test):', partTwo(testInput)); // expected: 46

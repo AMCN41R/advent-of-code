@@ -1,3 +1,4 @@
+import * as fs from "fs";
 import * as utils from "../utils";
 const { logPartOne, logPartTwo } = utils;
 const log = console.log;
@@ -129,42 +130,42 @@ logPartTwo();
 
 export const partTwo = (items: string[]): number => {
   const lines = parse(items);
+  //fs.writeFile('./lines.json', JSON.stringify(lines), null, () => { });
 
   const numbers = lines.flatMap(x => x.lineItems).filter(x => x.isNumber);
   const gears = lines.flatMap(x => x.lineItems).filter(x => !x.isNumber && x.item === '*');
 
+  // const g = gears.filter(x => x.lineNumber > 0 && x.lineNumber < 140 && x.lineIndex > 0 && x.lineIndex < 140 && x.adjacent.length !== 8);
+  // const g2 = gears.filter(x => (x.lineNumber === 0 || x.lineNumber === 139 || x.lineIndex === 0 || x.lineIndex === 139) && x.adjacent.length !== 5);
+  // console.log('G', g)
+  // console.log('G2', g2)
+
   const target: number[] = [];
 
   gears.forEach(gear => {
-    const adjN: number[] = [];
-    // for (const point of gear.adjacent) {
-    //   for (const num of numbers) {
-    //     if (num.points.find(x => x.x === point.x && x.y === point.y)) {
-    //       adjN.push(num.value);
-    //       // break;
-    //     }
-    //   }
-    // }
+    const adjN = new Set<number>();
     gear.adjacent.forEach(point => {
       numbers.forEach(num => {
-        if (num.points.find(x => x.x === point.x && x.y === point.y)) {
-          adjN.push(num.value);
+        if (num.points.find(n => n.x === point.x && n.y === point.y)) {
+          adjN.add(num.value);
         }
-      })
-    })
-    if (adjN.length === 2) {
+      });
+    });
+    if ([...adjN].length === 2) {
       target.push(utils.product([...adjN]))
     }
+    // console.log('ADJ', [...adjN])
   })
 
-  // console.log('TARGET', [...target])
+  console.log('TARGET', [...target])
 
   // 86,541,024
   // 30,790,782
+  // 86,619,648
 
   return utils.sum([...target]);
 }
 
 log("P2 Result (test):", partTwo(testInput)); // expected: 467835
-log("P2 Result:", partTwo(input)); // answer: 86,541,024 -> too low
+// log("P2 Result:", partTwo(input)); // answer: 86619648 -> too low
 log();
