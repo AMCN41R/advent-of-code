@@ -4,7 +4,8 @@
   "description": "To run a solution for a given day: ```javascript npm run dayX ```",
   "main": "index.js",
   "scripts": {
-    "test": "tsc && jest"
+    "test": "tsc && jest",
+    "day1": "tsc && cd ./day01 && node index.js"
   },
   "keywords": [],
   "author": "",
