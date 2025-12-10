@@ -121,8 +121,8 @@ export const partOne = (items: string[]): number => {
   return utils.sum(parts);
 }
 
-// log("P1 Result (test):", partOne(testInput)); // expected: 4361
-// log("P1 Result:", partOne(input)); // answer: 540212
+log("P1 Result (test):", partOne(testInput)); // expected: 4361
+log("P1 Result:", partOne(input)); // answer: 540212
 log();
 
 
@@ -167,5 +167,5 @@ export const partTwo = (items: string[]): number => {
 }
 
 log("P2 Result (test):", partTwo(testInput)); // expected: 467835
-// log("P2 Result:", partTwo(input)); // answer: 86619648 -> too low
+log("P2 Result:", partTwo(input)); // answer: 86619648 -> too low
 log();
