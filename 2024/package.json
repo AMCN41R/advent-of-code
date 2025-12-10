@@ -1,0 +1,28 @@
+{
+  "name": "2024",
+  "version": "1.0.0",
+  "description": "To run a solution for a given day: ```javascript npm run dayX ```",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsc && jest",
+    "day1": "tsc && cd ./day01 && node index.js",
+    "day2": "tsc && cd ./day02 && node index.js",
+    "day3": "tsc && cd ./day03 && node index.js",
+    "day4": "tsc && cd ./day04 && node index.js",
+    "day5": "tsc && cd ./day05 && node index.js",
+    "day6": "tsc && cd ./day06 && node index.js",
+    "day7": "tsc && cd ./day07 && node index.js",
+    "day8": "tsc && cd ./day08 && node index.js",
+    "day9": "tsc && cd ./day09 && node index.js",
+    "day10": "tsc && cd ./day10 && node index.js",
+    "day11": "tsc && cd ./day11 && node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "jest": "^29.7.0",
+    "typescript": "^5.7.2"
+  }
+}
