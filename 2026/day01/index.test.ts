@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import * as index from "./index";
 
-vi.spyOn(console, "log").mockImplementation(() => {});
+vi.hoisted(() => vi.spyOn(console, "log").mockImplementation(() => {}));
 
 test("part one - test", () => {
   expect(index.partOne(index.testInput)).toBe(186276);
